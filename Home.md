@@ -4,4 +4,4 @@ Welcome to the ome_seadragon wiki!
 
 How to install [TBD]
 
-Enable CORS (Cross-Origin Resource Sharing) for external sites integration
+[Enable CORS (Cross-Origin Resource Sharing) headers](wiki/Enable-Django-CORS-(Cross-Origin-Resource-Sharing)-Headers-configuration)
