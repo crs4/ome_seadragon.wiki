@@ -1,3 +1,5 @@
+## Installing Django CORS headers module
+
 In order to enable CORS Headers to integrate ome_seadragon backend with a OpenSeadragon viewer embedded in a web page on a different domain to the one that hosts OMERO.web, we suggest to use the [django-cors-header](https://github.com/ottoyiu/django-cors-headers) module.
 
 Install the module using PIP
@@ -42,3 +44,20 @@ If, for example, you want to allow only one domain to be able to comunicate with
     CORS_ORIGIN_WHITELIST = (
         '<YOUR_DOMAIN>[:PORT]',
     )
+    
+    
+## Avoiding the "too many open files error"
+The intensive usage of the *random* library by the CORS headers plugin can produce the error
+    
+    OSError: [Errno 24] Too many open files: '/dev/urandom'
+    
+To solve this issue it is necessary to update the **/etc/security/limit.conf** file to ensure a value of **65535** open files like this example
+
+    #<domain>                      <type>  <item>         <value>
+    #
+    <omero_srv_user>               soft     nofile          65535
+    <omero_srv_user>               hard     nofile          65535
+
+where *<omero_srv_user>* is the user running *OMERO* on your server.
+
+The server **must be restarted** in order to make this change effective.
