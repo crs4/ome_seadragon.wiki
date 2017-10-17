@@ -1,3 +1,7 @@
+New versions of OMERO can be configured to support django-cors-headers module following these instructions https://docs.openmicroscopy.org/omero/5.4.0/sysadmins/unix/install-web.html#setting-up-cors
+
+If you are running a version on OMERO lower than 5.4.0 follow these instructions.
+
 ## Installing Django CORS headers module
 
 In order to enable CORS Headers to integrate ome_seadragon backend with a OpenSeadragon viewer embedded in a web page on a different domain to the one that hosts OMERO.web, we suggest to use the [django-cors-header](https://github.com/ottoyiu/django-cors-headers) module.
